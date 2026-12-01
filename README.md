@@ -1,32 +1,34 @@
-# React + TypeScript + Vite
+# 🥖 Miga Delivery — Plataforma Inteligente de Domicilios en Cali
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+Aplicación web modular desarrollada en **React 19 + TypeScript + Vite** que optimiza el flujo completo de pedidos gastronómicos, búsqueda predictiva, despacho por prioridad de cercanía y rastreo en tiempo real mediante **Estructuras de Datos Avanzadas**.
 
-Currently, two official plugins are available:
+🎨 **Prototipo UI/UX en Figma:** [Ver diseño en Figma](https://www.figma.com/make/15ANV2s7aTOQuPHhPvSygB/Aplicaci%C3%B3n-de-comida-a-domicilio--Community-?t=WCaPrctlZxIPJ98N-0&fullscreen=1)
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+---
 
-## React Compiler
+## 👥 Equipo de Desarrollo
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+* **Santiago** — Arquitectura modular, enrutamiento (`routes/`), contexto de autenticación/persistencia y motor de rastreo con **Grafo + Dijkstra + Stack** (`TrackingPage`, `useDeliveryTracking`).
+* **Alejandro** — Catálogo interactivo, filtrado por categorías, persistencia de favoritos y motor de autocompletado con **Árbol Trie** (`HomePage`, `FavoritesPage`, `useProductSearch`).
+* **Dilan** — Panel administrativo, sincronización en tiempo real, despacho FIFO con **Cola (Queue)**, asignación de repartidor óptimo con **MinHeap** y documentación técnica (`AdminPage`, `MyOrdersPage`, `useOrderDispatch`).
 
-## Expanding the Oxlint configuration
+---
 
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `oxlint-tsgolint` and editing `.oxlintrc.json`:
+## 🏗️ Arquitectura Modular del Proyecto
 
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
-```
-
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+```text
+miga-delivery/
+├── docs/
+│   └── DOCUMENTO_TECNICO.md       # Análisis formal de estructuras de datos y Big-O
+├── src/
+│   ├── components/                # Componentes UI reutilizables (CardItem, CartDrawer, Sidebar, etc.)
+│   ├── context/                   # Estado global persistente (AuthContext, CartContext)
+│   ├── data/                      # Catálogo estructurado y nodos geográficos de Cali
+│   ├── helpers/
+│   │   ├── structures/            # Implementación pura de Trie, Graph, MinHeap, Queue y Stack
+│   │   └── formatters.ts          # Formateo de moneda COP
+│   ├── hooks/                     # Lógica desacoplada (useProductSearch, useOrderDispatch, useDeliveryTracking)
+│   ├── pages/                     # Vistas principales (Home, Favorites, MyOrders, Tracking, Admin)
+│   ├── routes/                    # Enrutamiento protegido por roles (AppRoutes, UserRoutes, AdminRoutes)
+│   └── shared/                    # Elementos transversales (Footer, AuthModal)
+└── README.md

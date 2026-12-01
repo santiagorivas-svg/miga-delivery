@@ -1,0 +1,38 @@
+# 📘 Documento Técnico — Arquitectura y Estructuras de Datos en Miga Delivery
+
+## 1. Visión General de la Arquitectura
+
+Miga Delivery fue refactorizado bajo una arquitectura modular orientada a componentes y *Custom Hooks* en **React 19** y **TypeScript**, separando estrictamente la capa de presentación (`src/pages/`, `src/components/`), la gestión de estado global y persistencia (`src/context/`), la lógica de negocio (`src/hooks/`) y las implementaciones algorítmicas (`src/helpers/structures/`).
+
+### Persistencia y Sincronización en Tiempo Real
+* **Persistencia Local (`localStorage`):** Se implementaron llaves versionadas (`miga_auth_user_v1`, `miga_favorites_v1`, `miga_orders_v1`) para garantizar que sesiones, favoritos, carrito e historial de pedidos sobrevivan a recargas del navegador (`F5`).
+* **Sincronización Multi-pestaña:** Mediante listeners sobre el evento nativo `window.addEventListener('storage')`, los pedidos creados desde una vista de cliente se reflejan instantáneamente en el panel administrativo sin necesidad de recargar la interfaz.
+
+---
+
+## 2. Diseño e Implementación de Estructuras de Datos
+
+### 2.1. Árbol de Prefijos (`Trie`) — Búsqueda Predictiva
+* **Ubicación:** `src/helpers/structures/Trie.ts` y `src/hooks/useProductSearch.ts`.
+* **Justificación:** Filtrar arreglos mediante `.includes()` implica recorrer todo el catálogo en cada pulsación de tecla. El `Trie` indexa los títulos de los platos carácter por carácter, permitiendo recuperar coincidencias por prefijo en tiempo proporcional únicamente a la longitud de la palabra buscada ($L$).
+* **Complejidad:** Inserción $O(L)$ | Búsqueda por prefijo $O(L + K)$, donde $K$ es el número de resultados coincidentes.
+
+### 2.2. Cola (`Queue`) — Gestión de Cocina (FIFO)
+* **Ubicación:** `src/helpers/structures/Queue.ts` y `src/hooks/useOrderDispatch.ts`.
+* **Justificación:** Garantiza que los pedidos entrantes sean atendidos estrictamente en el orden cronológico en que fueron confirmados (*First-In, First-Out*), evitando inanición de órdenes antiguas durante horas pico.
+* **Complejidad:** Encolar (`enqueue`) $O(1)$ | Desencolar (`dequeue`) $O(1)$.
+
+### 2.3. Montículo Mínimo (`MinHeap`) — Asignación Óptima de Repartidores
+* **Ubicación:** `src/helpers/structures/MinHeap.ts` y `src/hooks/useOrderDispatch.ts`.
+* **Justificación:** Cada repartidor activo en Cali se inserta en el montículo usando su distancia al restaurante (en kilómetros) como clave de prioridad. Al despachar una orden, `extractMin()` obtiene en tiempo logarítmico al domiciliario más cercano para minimizar tiempos de entrega.
+* **Complejidad:** Inserción $O(\log n)$ | Extracción del mínimo (`extractMin`) $O(\log n)$.
+
+### 2.4. Grafo Ponderado (`Graph`) + Algoritmo de Dijkstra — Enrutamiento Urbano
+* **Ubicación:** `src/helpers/structures/Graph.ts` y `src/hooks/useDeliveryTracking.ts`.
+* **Justificación:** La malla vial entre zonas clave de Santiago de Cali (Granada, San Antonio, El Peñón, Ciudad Jardín, Ingenio) se modela como un grafo no dirigido con pesos basados en distancia/tiempo estimado. El algoritmo de **Dijkstra** calcula la ruta de menor costo desde el punto de despacho hasta el destino del cliente, proyectando los nodos sobre el mapa interactivo con **Leaflet**.
+* **Complejidad:** $O((V + E) \log V)$, donde $V$ son los sectores/nodos y $E$ las conexiones viales.
+
+### 2.5. Pila (`Stack`) — Historial de Estados del Pedido (LIFO)
+* **Ubicación:** `src/helpers/structures/Stack.ts` y `src/hooks/useDeliveryTracking.ts`.
+* **Justificación:** Cada transición de estado (`Pedido confirmado` $\rightarrow$ `En cocina` $\rightarrow$ `Repartidor asignado` $\rightarrow$ `En camino` $\rightarrow$ `Entregado`) se apila mediante `push()`. Esto permite consultar el estado actual en tiempo constante (`peek()`) y mostrar al usuario la línea de tiempo con el evento más reciente en la cima.
+* **Complejidad:** Apilar (`push`) $O(1)$ | Consultar cima (`peek`) $O(1)$.

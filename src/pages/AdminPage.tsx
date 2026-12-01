@@ -2,6 +2,7 @@ import React from 'react';
 import { useOrderDispatch } from '../hooks/useOrderDispatch';
 import { formatCOP } from '../helpers/formatters';
 import { Footer } from '../shared/Footer/Footer';
+import { ShieldCheck, Bike, Clock } from 'lucide-react';
 
 interface AdminPageProps {
   setActiveTab: (tab: string) => void;

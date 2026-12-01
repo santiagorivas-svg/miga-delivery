@@ -131,7 +131,7 @@ export const TrackingPage: React.FC<TrackingPageProps> = ({ setActiveTab }) => {
             </div>
           </div>
 
-          <div className="bg-white p-6 rounded-3xl border border-gray-100 flex flex-col h-[520px] shadow-xs">
+          <div className="bg-white p-6 rounded-3xl border border-gray-100 flex flex-col h-130 shadow-xs">
             <h3 className="font-bold text-gray-900 text-sm mb-4 border-b pb-3">
               Chat con Repartidor en Cali
             </h3>

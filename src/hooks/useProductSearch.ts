@@ -1,6 +1,7 @@
 import { useState, useMemo, useEffect } from 'react';
 import { Trie } from '../helpers/structures/Trie';
-import { SAMPLE_PRODUCTS, Product } from '../data/products';
+import { SAMPLE_PRODUCTS } from '../data/products';
+import type { Product } from '../data/products';
 
 const FAVORITES_STORAGE_KEY = 'miga_favorites_v1';
 
