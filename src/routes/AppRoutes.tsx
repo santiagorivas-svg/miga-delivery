@@ -1,35 +1,34 @@
 import React from 'react';
+import { HomePage } from '../pages/HomePage';
+import { TrackingPage } from '../pages/TrackingPage';
+import { AdminPage } from '../pages/AdminPage';
+import { MyOrdersPage } from '../pages/MyOrdersPage';
+import { FavoritesPage } from '../pages/FavoritesPage';
 
 interface AppRoutesProps {
   activeTab: string;
-  HomeView: React.ReactNode;
-  TrackingView: React.ReactNode;
-  AdminView: React.ReactNode;
-  MyOrdersView: React.ReactNode;
-  FavoritesView: React.ReactNode;
+  setActiveTab: (tab: string) => void;
+  onOpenCart: () => void;
 }
 
 export const AppRoutes: React.FC<AppRoutesProps> = ({
   activeTab,
-  HomeView,
-  TrackingView,
-  AdminView,
-  MyOrdersView,
-  FavoritesView,
+  setActiveTab,
+  onOpenCart,
 }) => {
   switch (activeTab) {
     case 'discover':
     case 'restaurants':
-      return <>{HomeView}</>;
+      return <HomePage setActiveTab={setActiveTab} onOpenCart={onOpenCart} />;
     case 'orders':
-      return <>{MyOrdersView}</>;
+      return <MyOrdersPage setActiveTab={setActiveTab} />;
     case 'favorites':
-      return <>{FavoritesView}</>;
+      return <FavoritesPage setActiveTab={setActiveTab} onOpenCart={onOpenCart} />;
     case 'tracking':
-      return <>{TrackingView}</>;
+      return <TrackingPage setActiveTab={setActiveTab} />;
     case 'admin':
-      return <>{AdminView}</>;
+      return <AdminPage setActiveTab={setActiveTab} />;
     default:
-      return <>{HomeView}</>;
+      return <HomePage setActiveTab={setActiveTab} onOpenCart={onOpenCart} />;
   }
 };
